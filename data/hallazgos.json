@@ -1,0 +1,18 @@
+{
+ "riaa_anio_minimo_vinilo": 2006,
+ "riaa_crec_vinilo_desde_minimo_pct": 1453.7,
+ "riaa_anio_pico_cd": 1999,
+ "riaa_participacion_streaming_ultimo_anio_pct": 79.5,
+ "riaa_ultimo_anio": 2019,
+ "muestreo_error_medio_pp": 0.64,
+ "discogs_anio_minimo_vinilo": 2009,
+ "discogs_crec_vinilo_desde_minimo_pct": 108.7,
+ "discogs_anio_vinilo_supera_cd": 2020,
+ "discogs_anio_pico_cd": 2006,
+ "spotify_crec_streams_primer_ultimo_anio_pct": 27.2,
+ "indice_2021_Streams Spotify (Top 200 global)": 127.2,
+ "indice_2021_Ediciones en vinilo (Discogs)": 120.3,
+ "indice_2021_Ediciones en CD (Discogs)": 63.6,
+ "spearman_streams_vs_vinilo_por_pais": 0.62,
+ "paises_en_cruce": 67
+}
