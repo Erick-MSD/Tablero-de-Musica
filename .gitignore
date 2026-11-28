@@ -228,3 +228,6 @@ data/flujo_en_vivo.tmp
 
 # Configuración local de Claude
 .claude/
+
+# Reporte Word (se entrega aparte)
+docs/*.docx
