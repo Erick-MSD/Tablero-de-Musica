@@ -297,6 +297,38 @@ def tablaIndice(tablas, anioInicio, anioFin, paises, formatos):
     return pd.concat(partes, ignore_index=True), periodo
 
 
+def tablaBurbujas(tablas, anioInicio, anioFin, paises):
+    """Por país: streams vs ediciones en vinilo (periodo común con Spotify), tamaño = ediciones físicas.
+
+    Regresa la tabla, el periodo usado y la correlación de Spearman (rangos) entre streams y vinilo.
+    """
+    periodo = cruceAnios(anioInicio, anioFin, aniosSpotify)
+    if periodo is None:
+        return pd.DataFrame(), periodo, None
+    paisesValidos = paises if paises else listaPaises(tablas)
+    streams = tablas["streams"]
+    streams = streams[streams["nombre_geo"].isin(paisesValidos) & streams["anio"].between(*periodo)]
+    ediciones = tablas["ediciones"]
+    ediciones = ediciones[ediciones["nombre_geo"].isin(paisesValidos) & ediciones["anio"].between(*periodo)
+                          & ediciones["grupo_formato"].isin(formatosFisicos)]
+    fisicas = ediciones.pivot_table(index="nombre_geo", columns="grupo_formato", values="n_ediciones",
+                                    aggfunc="sum", fill_value=0)
+    tabla = pd.concat([
+        streams.groupby("nombre_geo")["streams_top200"].sum(),
+        fisicas.get("Vinilo", pd.Series(dtype=float)).rename("ediciones_vinilo"),
+        fisicas.get("CD", pd.Series(dtype=float)).rename("ediciones_cd"),
+        fisicas.sum(axis=1).rename("ediciones_fisicas"),
+    ], axis=1, join="inner")
+    tabla = tabla[(tabla["streams_top200"] > 0) & (tabla["ediciones_vinilo"] > 0)].reset_index(names="nombre_geo")
+    if tabla.empty:
+        return tabla, periodo, None
+    tabla["cuota_vinilo_pct"] = tabla["ediciones_vinilo"] / tabla["ediciones_fisicas"] * 100
+    tabla["vinilo_por_mil_millones"] = tabla["ediciones_vinilo"] / (tabla["streams_top200"] / 1e9)
+    rangos = tabla[["streams_top200", "ediciones_vinilo"]].rank()
+    spearman = rangos.corr().iloc[0, 1] if len(tabla) >= 3 else None
+    return tabla, periodo, spearman
+
+
 def tablaMapa(tablas, anioInicio, anioFin, paises):
     """V4: ediciones en vinilo y streams por país, con iso3 y coordenadas."""
     paisesDim = tablas["paises"][~tablas["paises"]["es_multipais"]]

@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Flujo simulado (lo genera simulador.py)
+data/flujo_en_vivo.csv
+data/flujo_en_vivo.tmp
+
+# Configuración local de Claude
+.claude/

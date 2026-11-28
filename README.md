@@ -21,7 +21,29 @@ Alumno: Erick Mauricio Santiago Díaz. Profesor: Alfonso Aguirre Limón.
 - Mapa con el vinilo publicado por país (color) y los streams (burbujas).
 - Mapa de calor del vinilo por país y año.
 - Mezcla de las ediciones físicas por formato (barras 100 %).
+- Gráfico de burbujas por país: streams contra ediciones en vinilo, tamaño según las ediciones físicas y color según el peso del vinilo. Muestra la correlación de Spearman (0.62 con 67 países en 2017–2021).
+- Monitor en vivo: streams por minuto simulados que se actualizan solos cada 3 segundos.
 - Vista de tabla de cada gráfica con descarga en CSV.
+
+Además del tablero hay dos vistas más:
+
+- **La historia:** el problema, los hallazgos con su gráfica de apoyo y la recomendación de negocio.
+- **Método y ética:** declaración de transparencia (agregación, muestreo y sesgos) y los indicadores de negocio que monitorea el tablero.
+
+## Monitor en vivo (flujo simulado)
+
+El monitor imita los streams por minuto del Top 200 global a partir del promedio real de 2021, con un ciclo diario, ruido y estrenos ocasionales. Tiene dos modos:
+
+1. **Con `simulador.py`** (en local): el script agrega una lectura nueva a `data/flujo_en_vivo.csv` cada 3 segundos y el tablero lee ese archivo.
+
+   ```powershell
+   python simulador.py
+   ```
+
+   Déjalo corriendo en otra terminal mientras corre `streamlit run app.py`. Se detiene con Ctrl+C.
+2. **Sin simulador** (por ejemplo, en GitHub Pages): el tablero genera las lecturas por su cuenta.
+
+Debajo de la gráfica se indica qué fuente se está usando. El botón "Pausar actualización" detiene el refresco.
 
 Filtros (barra lateral): periodo, país, formato y tipo de valor (ajustado por inflación o nominal, solo para RIAA).
 Sin países elegidos se usan todas las ediciones de Discogs (también las multinacionales) y el Top 200 global de Spotify. Con países elegidos se suman solo esos.
@@ -34,6 +56,9 @@ Cada formato tiene siempre el mismo color en todas las gráficas.
 |---|---|
 | `app.py` | El tablero en Streamlit. Es el mismo para GitHub Pages y para correrlo en local. |
 | `datos.py` | Carga de los CSV y cálculos (solo pandas y numpy). |
+| `flujo.py` | Generador del flujo simulado para el monitor en vivo. |
+| `simulador.py` | Solo en local: escribe una lectura nueva en `data/flujo_en_vivo.csv` cada pocos segundos. |
+| `narrativa.py` | Textos de la historia, la declaración ética y los KPIs de negocio. |
 | `data/` | Tablas agregadas que salen del cuaderno AEV (menos de 1 MB en total). |
 | `index.html` | Página para GitHub Pages: corre el tablero en el navegador con stlite. |
 | `.nojekyll` | Hace que GitHub Pages sirva la carpeta `.streamlit` tal cual. |
